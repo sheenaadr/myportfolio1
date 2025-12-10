@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheenaportfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         :root {
+            --primary: #ff7eb9;
+            --secondary: #7afcff;
+            --accent: #ff65a3;
+            --light: #fff9fb;
+            --dark: #5a3d5c;
+            --shadow: rgba(255, 126, 185, 0.2);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Page Container for Transitions */
+        
+        .page-container {
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            padding-top: 100px;
+            padding-bottom: 60px;
+        }
+        
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        /* Header & Navigation */
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite alternate;
+            cursor: pointer;
+        }
+        
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.05);
+            }
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+        
+        .nav-links a.active::after {
+            width: 80%;
+            left: 10%;
+        }
+        /* Home Page */
+        
+        .hero {
+            padding: 80px 0 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-text h1 span {
+            color: var(--accent);
+            text-shadow: 2px 2px 0 var(--shadow);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #777;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px var(--shadow);
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .avatar-container {
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .logo1-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .avatar::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background-color: white;
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+            z-index: 1;
+        }
+        
+        .avatar-hair {
+            position: absolute;
+            width: 70%;
+            height: 40%;
+            background-color: #ff65a3;
+            border-radius: 50% 50% 0 0;
+            top: 5%;
+            left: 15%;
+            z-index: 2;
+        }
+        
+        .avatar-face {
+            position: absolute;
+            width: 60%;
+            height: 50%;
+            background-color: #ffe8f0;
+            border-radius: 50%;
+            top: 25%;
+            left: 20%;
+            z-index: 3;
+        }
+        
+        .avatar-eye {
+            position: absolute;
+            width: 15%;
+            height: 15%;
+            background-color: var(--dark);
+            border-radius: 50%;
+            top: 40%;
+            z-index: 4;
+            animation: blink 4s infinite;
+        }
+        
+        @keyframes blink {
+            0%,
+            45%,
+            55%,
+            100% {
+                height: 15%;
+            }
+            50% {
+                height: 2%;
+            }
+        }
+        
+        .avatar-eye.left {
+            left: 30%;
+        }
+        
+        .avatar-eye.right {
+            right: 30%;
+        }
+        
+        .avatar-mouth {
+            position: absolute;
+            width: 20%;
+            height: 10%;
+            background-color: var(--accent);
+            border-radius: 0 0 50% 50%;
+            bottom: 30%;
+            left: 40%;
+            z-index: 4;
+        }
+        /* About Me Page */
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            position: relative;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -15px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #666;
+            animation: fadeInLeft 1s ease-out 0.2s both;
+        }
+        
+        .about-stats {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            animation: fadeInRight 1s ease-out 0.4s both;
+        }
+        
+        .stat-item {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        /* Contact Page */
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark);
+            position: relative;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .contact-info h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -15px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            animation: fadeInLeft 1s ease-out 0.2s both;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            animation: fadeInRight 1s ease-out 0.4s both;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--shadow);
+        }
+        /* Animations */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        /* Footer */
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 60px 0 80px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 60px;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .avatar-container {
+                width: 250px;
+                height: 250px;
+            }
+            .page {
+                padding-top: 120px;
+            }
+        }
+        /* Floating Elements */
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            opacity: 0.1;
+            animation: floatAround 15s infinite linear;
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(100px, 100px) rotate(360deg);
+            }
+        }
+        /* Page Transition Animation */
+        
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            z-index: 9999;
+            transform: translateX(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .page-transition.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- Floating Background Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo" id="homeLink">Sheena</div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-page="about">About Me</a></li>
+                    <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Home Page -->
+        <div class="page active" id="homePage">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-text">
+                        <h1>Hi, I'm <span>Sheena</span></h1>
+                        <p>Welcome to my portfolio! I create beautiful, animated websites with a focus on user experience and modern design. Passionate about bringing ideas to life with code and creativity.</p>
+                        <a href="#about" class="btn nav-link" data-page="about">Learn More About Me</a>
+                    </div>
+                    <div class="hero-image">
+                        <div class="avatar-container">
+                            <img src="logo1.png" alt="Sheena Logo" class="logo1-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Me Page -->
+        <div class="page" id="aboutPage">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Me</h2>
+                        <p>Loving life coding, and good vibes. Hi I'm Sheena, chasing curiosity and coding dreams. When I'm not working you'll find me playing online games ml, codm, farlight84, doing some exercise in the gym and experimenting with food</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">20</div>
+                            <h3>Age</h3>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">Single</div>
+                            <h3>Status</h3>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3rd year</div>
+                            <h3>College student</h3>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">DT-IT</div>
+                            <h3>course</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page" id="contactPage">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>You can contact me at</h2>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>sheenaacejas@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>0961-4361-4361</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Address</h3>
+                                <p>Divisoria, zambanga city, philippines</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p>© 2023 Anya. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Create floating background elements
+        const floatingElements = document.getElementById('floatingElements');
+        for (let i = 0; i < 15; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            const size = Math.random() * 80 + 20;
+            element.style.width = `${size}px`;
+            element.style.height = `${size}px`;
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.top = `${Math.random() * 100}%`;
+            element.style.animationDuration = `${Math.random() * 20 + 10}s`;
+            floatingElements.appendChild(element);
+        }
+
+        // Page Navigation System
+        const pages = {
+            home: document.getElementById('homePage'),
+            about: document.getElementById('aboutPage'),
+            contact: document.getElementById('contactPage')
+        };
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const logoLink = document.getElementById('homeLink');
+        const pageTransition = document.getElementById('pageTransition');
+
+        // Function to switch pages with animation
+        function switchPage(targetPage) {
+            // Activate page transition overlay
+            pageTransition.classList.add('active');
+
+            // After a short delay, switch pages
+            setTimeout(() => {
+                // Hide all pages
+                Object.values(pages).forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // Show target page
+                pages[targetPage].classList.add('active');
+
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === targetPage) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Update URL hash
+                window.location.hash = targetPage;
+
+                // Hide page transition overlay
+                pageTransition.classList.remove('active');
+            }, 500);
+        }
+
+        // Set up navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                switchPage(targetPage);
+            });
+        });
+
+        // Logo link goes to home
+        logoLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchPage('home');
+        });
+
+        // Handle initial page based on URL hash
+        function loadInitialPage() {
+            const hash = window.location.hash.substring(1);
+            const validPages = ['home', 'about', 'contact'];
+
+            if (validPages.includes(hash)) {
+                switchPage(hash);
+            } else {
+                // Default to home page
+                switchPage('home');
+            }
+        }
+
+        // Handle browser back/forward buttons
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            const validPages = ['home', 'about', 'contact'];
+
+            if (validPages.includes(hash)) {
+                switchPage(hash);
+            }
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! I\'ll get back to you soon.');
+                contactForm.reset();
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', loadInitialPage);
+
+        // Add some interactive animations to the avatar
+        const avatar = document.querySelector('.avatar');
+        if (avatar) {
+            avatar.addEventListener('mouseenter', () => {
+                avatar.style.transform = 'scale(1.05)';
+            });
+
+            avatar.addEventListener('mouseleave', () => {
+                avatar.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+</body>
+
+</html>
